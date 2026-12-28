@@ -15,3 +15,6 @@ State is written to `.evalq-state.json`; `--state` points elsewhere. Higher
 priority numbers run first and ties go to the earliest job. The report lists
 completed and failed counts, wall time, jobs per minute, and the median and
 slowest run times.
+
+Only one `run` process should own a state file at a time; two workers sharing
+the same path can claim the same job.
